@@ -50,7 +50,7 @@ function star(x,y,r,t){
  ctx.closePath();ctx.fillStyle='#ffeef8';ctx.shadowBlur=14;ctx.shadowColor='#ffb3d9';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=.7;ctx.stroke();ctx.restore();
  const shimmer=(Math.sin(t*2)+1)*.5;ctx.globalAlpha=.5+shimmer*.4;ctx.strokeStyle='#ffeef8';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x-r*1.6,y);ctx.lineTo(x+r*1.6,y);ctx.moveTo(x,y-r*1.6);ctx.lineTo(x,y+r*1.6);ctx.stroke();ctx.globalAlpha=1;
 }
-function begin(){fireworks.length=0;nextFirework=IMPACT+LIGHT_DURATION;start=performance.now();elapsed=0;shown=false;greeting.classList.remove('visible');greeting.setAttribute('aria-hidden','true');controls.classList.remove('visible');controls.inert=true;document.getElementById('invitation').classList.add('hidden');if(reduced)start-=20000;}
+function begin(){window.christmasMusic?.start();fireworks.length=0;nextFirework=IMPACT+LIGHT_DURATION;start=performance.now();elapsed=0;shown=false;greeting.classList.remove('visible');greeting.setAttribute('aria-hidden','true');controls.classList.remove('visible');controls.inert=true;document.getElementById('invitation').classList.add('hidden');if(reduced)start-=20000;}
 document.getElementById('open').addEventListener('click',begin);
 document.getElementById('replay').addEventListener('click',begin);
 canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);});
@@ -140,3 +140,4 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 })();
+
